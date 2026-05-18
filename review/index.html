@@ -39,7 +39,8 @@
 
       video {
         width: 100%;
-        aspect-ratio: 16 / 9;
+        max-height: 78vh;
+        object-fit: contain;
         border: 1px solid rgba(148, 163, 184, 0.25);
         background: #111827;
       }
@@ -53,13 +54,13 @@
     <main>
       <h1>porta App Review Demo</h1>
       <p>
-        Review support video for iOS build 1.0 (2). Launch porta on iPhone or iPad
-        and tap Open Built-in Demo for a standalone review path without installing the Mac host.
+        Physical iPhone screen recording for iOS build 1.0 (2), showing porta connected to
+        the macOS host, streaming the Mac display, sending shortcuts, and controlling the Mac.
       </p>
-      <video controls playsinline preload="metadata" src="porta-ios-app-review-demo.mp4"></video>
+      <video controls playsinline preload="metadata" src="porta-ios-physical-device-review-demo.mp4"></video>
       <p>
         Direct MP4:
-        <a href="porta-ios-app-review-demo.mp4">porta-ios-app-review-demo.mp4</a>
+        <a href="porta-ios-physical-device-review-demo.mp4">porta-ios-physical-device-review-demo.mp4</a>
       </p>
     </main>
   </body>

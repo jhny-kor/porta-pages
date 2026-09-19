@@ -3,55 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>porta Support</title>
+  <title>porta | Remote Mac support</title>
+  <meta name="description" content="porta lets you view and control your Mac from iPhone, iPad, or another Mac.">
   <style>
     :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body { margin: 0; line-height: 1.55; }
     main { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
     h1, h2 { line-height: 1.15; }
     h1 { font-size: 2.4rem; margin-bottom: 0.25rem; }
+    h2 { margin-top: 2.2rem; }
     nav { margin: 24px 0 36px; display: flex; gap: 16px; flex-wrap: wrap; }
     a { color: #0a63ce; }
     li { margin: 0.45rem 0; }
     .muted { color: #666; }
+    .downloads { display: grid; gap: 12px; margin: 28px 0; }
+    .download { display: block; padding: 14px 16px; border: 1px solid #8888; border-radius: 12px; }
+    .download strong, .download span { display: block; }
+    .download span { color: #666; font-size: 0.92rem; }
+    @media (min-width: 560px) { .downloads { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>porta Support</h1>
-    <p class="muted">Help for porta on iPhone, iPad, and Mac.</p>
+    <h1>porta</h1>
+    <p class="muted">View and control your own Mac from iPhone, iPad, or another Mac.</p>
     <nav>
       <a href="./">Support</a>
       <a href="./privacy.html">Privacy Policy</a>
     </nav>
 
-    <h2>Getting Started</h2>
+    <h2>Download</h2>
+    <div class="downloads">
+      <a class="download" href="https://apps.apple.com/app/id6770163081">
+        <strong>porta Client — iPhone, iPad, and Mac</strong>
+        <span>Paid app · App Store</span>
+      </a>
+      <a class="download" href="https://apps.apple.com/app/id6771231445">
+        <strong>porta Host — Mac</strong>
+        <span>Free app · Mac App Store</span>
+      </a>
+    </div>
+
+    <h2>Getting started</h2>
     <ol>
-      <li>Install porta on your Mac.</li>
-      <li>Open porta and grant Screen Recording and Accessibility permissions in macOS Settings.</li>
-      <li>Press Start if the host is not already running.</li>
-      <li>Open porta on iPhone or iPad.</li>
-      <li>Enter the pair code shown on the Mac.</li>
-      <li>Select the Mac from Nearby Macs, or enter relay details if you are using your own relay.</li>
+      <li>Install <strong>porta Host</strong> on the Mac you want to access and launch it.</li>
+      <li>In macOS System Settings → Privacy &amp; Security, allow <strong>Screen Recording</strong> and <strong>Accessibility</strong> for porta Host. Relaunch the host after changing permissions.</li>
+      <li>Install the paid <strong>porta Client</strong> on your iPhone, iPad, or Mac.</li>
+      <li>Put the client and host on the <strong>same local network</strong>. Select the Mac shown under Nearby Macs and enter the pairing code displayed by the host.</li>
     </ol>
 
-    <h2>Requirements</h2>
+    <h2>시작하기 (한국어)</h2>
+    <ol>
+      <li>접속할 Mac에 <strong>porta Host</strong>를 설치하고 실행합니다.</li>
+      <li>macOS 시스템 설정 → 개인정보 보호 및 보안에서 porta Host에 <strong>화면 기록</strong>과 <strong>손쉬운 사용</strong> 권한을 허용합니다. 권한을 바꾼 뒤 Host를 다시 실행하세요.</li>
+      <li>iPhone, iPad 또는 Mac에 유료 <strong>porta Client</strong>를 설치합니다.</li>
+      <li>Client와 Host를 <strong>같은 로컬 네트워크</strong>에 연결한 뒤, 주변 Mac 목록에서 Host를 선택하고 Host에 표시된 페어링 코드를 입력합니다.</li>
+    </ol>
+
+    <h2>Troubleshooting / 문제 해결</h2>
     <ul>
-      <li>macOS 14 or later for the Mac host.</li>
-      <li>iOS 17 or later for iPhone and iPad.</li>
-      <li>The same local network for Bonjour discovery, or reachable relay infrastructure for relay mode.</li>
+      <li><strong>No Mac appears:</strong> confirm both devices use the same Wi-Fi or LAN, and allow Local Network access for porta on iPhone/iPad. 방화벽이 Bonjour 또는 로컬 연결을 막지 않는지도 확인하세요.</li>
+      <li><strong>Blank screen:</strong> confirm Screen Recording permission for porta Host, then quit and relaunch the Host.</li>
+      <li><strong>Clicks or typing do not work:</strong> confirm Accessibility permission for porta Host, then relaunch it.</li>
+      <li><strong>페어링이 되지 않음:</strong> 두 기기가 같은 네트워크에 있는지 확인하고, Host에 표시된 최신 코드를 다시 입력하세요.</li>
     </ul>
 
-    <h2>Troubleshooting</h2>
+    <h2>Limitations / 제한 사항</h2>
     <ul>
-      <li>If no Mac appears on iPhone or iPad, confirm both devices are on the same network and Local Network permission is enabled for porta on iOS.</li>
-      <li>If the screen is blank, confirm Screen Recording permission is enabled for porta on the Mac, then relaunch the Mac app.</li>
-      <li>If clicks or typing do not work, confirm Accessibility permission is enabled for porta on the Mac, then relaunch the Mac app.</li>
-      <li>If relay mode does not connect, confirm the relay host and port are reachable from both devices, the remote code matches, and the relay token is identical on both sides.</li>
+      <li>The Mac Host must be running in a logged-in macOS user session. Login-screen, FileVault pre-boot, and a sleeping Mac are not supported.</li>
+      <li>Nearby Mac discovery is for the same local network. Access from outside that network requires a reachable connection or relay that you configure and trust.</li>
+      <li>Screen capture and remote input cannot work until the required macOS permissions are granted.</li>
+      <li>Host-side Screen Recording and Accessibility permissions are separate from the client App Store purchase.</li>
     </ul>
 
     <h2>Contact</h2>
-    <p>For support, open an issue at <a href="https://github.com/jhny-kor/porta-pages/issues">github.com/jhny-kor/porta-pages/issues</a>.</p>
+    <p>For support, <a href="https://github.com/jhny-kor/porta-pages/issues/new">open a support request on GitHub Issues</a>.</p>
   </main>
 </body>
 </html>
